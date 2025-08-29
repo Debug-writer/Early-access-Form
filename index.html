@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Early Access Form</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      margin: 40px; 
+      background: #fafafa;
+    }
+    h2 { color: #333; }
+    input {
+      padding: 10px; 
+      font-size: 16px; 
+      width: 250px;
+      border-radius: 8px; 
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px; 
+      font-size: 16px; 
+      margin-left: 10px;
+      border: none; 
+      border-radius: 8px; 
+      background-color: #4CAF50;
+      color: white; 
+      cursor: pointer;
+    }
+    button:hover { background-color: #45a049; }
+    #message { 
+      margin-top: 20px; 
+      font-size: 18px; 
+      color: #2f855a; 
+      font-weight: bold; 
+    }
+  </style>
+</head>
+<body>
+  <h2>Join Early Access</h2>
+  <form id="earlyForm">
+    <input type="email" id="email" placeholder="Enter your email" required />
+    <button type="submit">Submit</button>
+  </form>
+  <div id="message"></div>
+
+  <script>
+    // 👇 Replace with your Google Apps Script Web App URL
+    const scriptURL = "YOUR_SCRIPT_URL_HERE";
+
+    document.getElementById("earlyForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const email = document.getElementById("email").value.trim();
+
+      if (email) {
+        try {
+          const response = await fetch(scriptURL, {
+            method: "POST",
+            body: new URLSearchParams({ "email": email })
+          });
+
+          const result = await response.text();
+          if (result === "success") {
+            document.getElementById("message").innerHTML = "🎉 Congratulations, You've joined the early users!";
+            document.getElementById("earlyForm").style.display = "none";
+          } else {
+            document.getElementById("message").innerHTML = "⚠️ Something went wrong. Try again.";
+          }
+        } catch (error) {
+          document.getElementById("message").innerHTML = "❌ Network error. Please try later.";
+        }
+      } else {
+        document.getElementById("message").innerHTML = "❌ Please enter a valid email.";
+      }
+    });
+  </script>
+</body>
+</html>
